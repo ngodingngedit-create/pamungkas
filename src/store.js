@@ -28,8 +28,7 @@ export const store = reactive({
       })
     }
     
-    // Smoothly open cart to show feedback
-    this.isCartOpen = true
+    // Adding item quietly without opening sidebar
   },
 
   removeFromCart(productId) {

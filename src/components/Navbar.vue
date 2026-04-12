@@ -158,7 +158,11 @@ const formatPrice = (price) => {
               <h4>{{ item.subtitle }}</h4>
               <div class="prod-meta">
                 <span class="prod-price">{{ formatPrice(item.price) }}</span>
-                <span class="prod-qty">Qty: {{ item.quantity }}</span>
+                <div class="cart-qty-selector">
+                  <button class="cart-qty-btn" @click="store.updateQuantity(item.id, item.quantity - 1)">−</button>
+                  <span class="cart-qty-val">{{ item.quantity }}</span>
+                  <button class="cart-qty-btn" @click="store.updateQuantity(item.id, item.quantity + 1)">+</button>
+                </div>
               </div>
             </div>
             <button @click="store.removeFromCart(item.id)" class="remove-btn" aria-label="Remove item">
@@ -231,10 +235,10 @@ const formatPrice = (price) => {
 }
 
 .nav-btn-corner {
-  background: rgba(255, 255, 255, 0.15);
+  background: rgba(255, 255, 255, 0.25);
   backdrop-filter: blur(15px);
   -webkit-backdrop-filter: blur(15px);
-  border: 1px solid rgba(255, 255, 255, 0.2);
+  border: 1px solid rgba(255, 255, 255, 0.3);
   width: 48px;
   height: 48px;
   border-radius: 14px;
@@ -293,8 +297,8 @@ const formatPrice = (price) => {
 .nav-item-link {
   color: #444;
   font-weight: 700;
-  font-size: 0.85rem;
-  padding: 8px 14px;
+  font-size: 0.7rem;
+  padding: 8px 12px;
   border-radius: 50px;
   transition: all 0.3s ease;
   white-space: nowrap;
@@ -352,7 +356,7 @@ const formatPrice = (price) => {
   padding: 8px 12px;
   z-index: 2000;
   box-shadow: 0 15px 40px rgba(0,0,0,0.4);
-  border: 1px solid rgba(255,255,255,0.05);
+  border: 1px solid rgba(255,255,255,0.15);
 }
 
 .bottom-nav-container {
@@ -365,7 +369,7 @@ const formatPrice = (price) => {
   display: flex;
   justify-content: center;
   align-items: center;
-  color: #888;
+  color: #a0a0a0;
   text-decoration: none;
   transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
 }
@@ -552,9 +556,42 @@ const formatPrice = (price) => {
   font-size: 0.9rem;
 }
 
-.prod-qty {
-  color: rgba(255,255,255,0.5);
-  font-size: 0.8rem;
+.cart-qty-selector {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 8px;
+  background: rgba(255, 255, 255, 0.05);
+  padding: 4px;
+  border-radius: 10px;
+  width: fit-content;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.cart-qty-btn {
+  width: 24px;
+  height: 24px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+  font-size: 1rem;
+  border-radius: 6px;
+  transition: all 0.2s;
+  background: rgba(255, 255, 255, 0.05);
+}
+
+.cart-qty-btn:hover {
+  background: #fff;
+  color: #000;
+}
+
+.cart-qty-val {
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: #fff;
+  min-width: 20px;
+  text-align: center;
 }
 
 .remove-btn {
@@ -629,9 +666,9 @@ const formatPrice = (price) => {
 @media (max-width: 768px) {
   .navbar {
     padding: 15px 20px;
-    background: rgba(0,0,0,0.4); 
-    backdrop-filter: blur(10px);
-    -webkit-backdrop-filter: blur(10px);
+    background: rgba(0,0,0,0.8); 
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
   }
   
   .nav-btn-corner {

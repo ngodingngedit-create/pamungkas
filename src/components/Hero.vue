@@ -70,7 +70,7 @@
 
 .hero-title {
   font-family: var(--font-display);
-  font-size: 15vw;
+  font-size: 10vw;
   font-weight: 900;
   font-style: italic;
   color: #fff;
@@ -83,6 +83,15 @@
 }
 
 @media (max-width: 768px) {
+  .hero {
+    height: 100dvh;
+  }
+
+  .bg-video {
+    transform: translate(-50%, -50%) scale(2.5); /* Massive scale for mobile to ensure portrait crop */
+    height: 100dvh;
+  }
+
   .hero-content {
     margin-top: 60px; /* Moved down to avoid navbar clash */
   }

@@ -244,10 +244,11 @@ const openExternal = (platform, albumId) => {
   }
 }
 
-const spotifyEmbedUrl = computed(() => {
-  if (!selectedAlbum.value) return ''
-  return `https://open.spotify.com/embed/album/${selectedAlbum.value.id}?utm_source=generator&theme=0`
-})
+const currentTrack = ref(null)
+
+const playTrack = (track) => {
+  currentTrack.value = track
+}
 </script>
 
 <template>
@@ -330,8 +331,19 @@ const spotifyEmbedUrl = computed(() => {
               <div class="section-block">
                 <h4 class="block-title">TRACKLIST</h4>
                 <div class="modern-track-list">
-                  <div v-for="track in selectedAlbum.tracks" :key="track.id" class="track-item" @click="openExternal('spotify', selectedAlbum.id)">
-                    <div class="track-index">{{ track.id.toString().padStart(2, '0') }}</div>
+                  <div 
+                    v-for="track in selectedAlbum.tracks" 
+                    :key="track.id" 
+                    class="track-item" 
+                    :class="{ 'track-playing': currentTrack && currentTrack.id === track.id }"
+                    @click="playTrack(track)"
+                  >
+                    <div class="track-index">
+                      <span v-if="currentTrack && currentTrack.id === track.id" class="playing-bars">
+                        <span></span><span></span><span></span>
+                      </span>
+                      <span v-else>{{ track.id.toString().padStart(2, '0') }}</span>
+                    </div>
                     <div class="track-main">
                       <div class="name">{{ track.title }}</div>
                       <div class="sub">Pamungkas</div>
@@ -341,36 +353,49 @@ const spotifyEmbedUrl = computed(() => {
                 </div>
               </div>
 
-              <!-- Integrated Spotify Player -->
-              <div class="section-block player">
-                <h4 class="block-title">PLAY HERE</h4>
-                <iframe 
-                  style="border-radius:12px" 
-                  :src="spotifyEmbedUrl" 
-                  width="100%" 
-                  height="152" 
-                  frameBorder="0" 
-                  allowfullscreen="" 
-                  allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" 
-                  loading="lazy">
-                </iframe>
-              </div>
+              <!-- Socials & Streaming Section -->
+              <div class="section-block socials-streaming">
+                <div class="platforms-container">
+                  <div class="platforms-group">
+                    <h4 class="block-title">LISTEN ON</h4>
+                    <div class="platform-badges-grid">
+                      <button class="minimal-platform-btn spotify" @click="openExternal('spotify', selectedAlbum.id)">
+                        <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor">
+                          <path d="M12 0C5.373 0 0 5.373 0 12s5.373 12 12 12 12-5.373 12-12S18.627 0 12 0zm5.49 17.306c-.215.353-.674.464-1.026.25-2.812-1.722-6.353-2.112-10.518-1.157-.404.093-.81-.157-.903-.56-.093-.404.157-.81.56-.903 4.56-1.042 8.468-.593 11.637 1.35.352.214.463.673.25 1.02zm.93-3.26c-.27.44-.848.58-1.288.31-3.218-1.977-8.125-2.55-11.93-1.396-.5.15-1.03-.13-1.18-.63-.15-.5.13-1.03.63-1.18 4.34-1.317 9.77-.66 13.46 1.61.44.27.58.84.31 1.28zm.083-3.376C12.915 8.423 7.14 8.23 3.8 9.245c-.516.156-1.066-.14-1.222-.656-.156-.516.14-1.066.656-1.222 3.844-1.167 10.218-.946 14.343 1.503.464.276.615.877.34 1.34-.275.464-.876.615-1.34.34z"/>
+                        </svg>
+                        <span>Spotify</span>
+                      </button>
+                      <button class="minimal-platform-btn apple" @click="openExternal('apple', selectedAlbum.id)">
+                        <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor">
+                          <path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.1 2.48-1.34.03-1.77-.79-3.29-.79-1.53 0-2.01.77-3.27.82-1.31.05-2.31-1.32-3.13-2.53C4.21 17.01 2.92 12.18 4.59 9.28c.83-1.44 2.32-2.36 3.95-2.38 1.24-.02 2.41.83 3.17.83.76 0 2.18-.99 3.65-.84 1.23.05 2.35.49 3.14 1.15-1.35.81-2.22 2.22-2.21 3.93.01 2.05 1.68 3.03 3.42 3.23-.42 1.51-1.29 3-2.21 4.5zM15.42 6.51c.01-1.5.83-2.92 1.83-3.86.33-.29.62-.51.98-.79-.04 1.62-.83 3.16-1.81 4.33-.31.32-.6.55-.98.81l-.02-.49z"/>
+                        </svg>
+                        <span>Apple</span>
+                      </button>
+                    </div>
+                  </div>
 
-              <div class="section-block platforms">
-                <h4 class="block-title">LISTEN ON</h4>
-                <div class="platform-badges">
-                  <button class="p-badge spotify" @click="openExternal('spotify', selectedAlbum.id)">
-                    <img src="https://upload.wikimedia.org/wikipedia/commons/1/19/Spotify_logo_without_text.svg" alt="Spotify" width="20">
-                    <span>Spotify</span>
-                  </button>
-                  <button class="p-badge apple" @click="openExternal('apple', selectedAlbum.id)">
-                    <img src="https://upload.wikimedia.org/wikipedia/commons/f/fa/Apple_logo_black.svg" alt="Apple Music" width="16" class="invert-svg">
-                    <span>Apple Music</span>
-                  </button>
-                  <button class="p-badge share">
-                    <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 12v8a2 2 0 002 2h12a2 2 0 002-2v-8M16 6l-4-4-4 4M12 2v13"></path></svg>
-                    <span>Share</span>
-                  </button>
+                  <div class="platforms-group">
+                    <h4 class="block-title">STAY CONNECTED</h4>
+                    <div class="social-pills">
+                      <a href="https://www.instagram.com/pamunqkas/" target="_blank" class="social-pill">
+                        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2">
+                          <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+                          <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+                          <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+                        </svg>
+                      </a>
+                      <a href="https://x.com/pamungkas" target="_blank" class="social-pill">
+                        <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor">
+                          <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"></path>
+                        </svg>
+                      </a>
+                      <a href="https://www.youtube.com/@Pamungkas" target="_blank" class="social-pill">
+                        <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor">
+                          <path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/>
+                        </svg>
+                      </a>
+                    </div>
+                  </div>
                 </div>
               </div>
             </div>
@@ -394,26 +419,26 @@ const spotifyEmbedUrl = computed(() => {
 
 .discography-header h2 {
   font-family: var(--font-display);
-  font-size: 3rem;
+  font-size: 1.8rem;
   font-weight: 300;
   text-transform: uppercase;
-  letter-spacing: 0.4em;
+  letter-spacing: 0.3em;
   color: #fff;
 }
 
 .section-subtitle {
   color: #888;
   font-weight: 700;
-  font-size: 0.8rem;
+  font-size: 0.7rem;
   text-transform: uppercase;
-  letter-spacing: 0.2em;
-  margin-top: 10px;
+  letter-spacing: 0.15em;
+  margin-top: 8px;
 }
 
 .album-grid {
   display: grid;
-  grid-template-columns: repeat(5, 1fr);
-  gap: 30px;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 20px;
 }
 
 .album-card {
@@ -491,19 +516,19 @@ const spotifyEmbedUrl = computed(() => {
 }
 
 .album-name {
-  font-size: 1.2rem;
+  font-size: 0.95rem;
   font-weight: 900;
   font-family: var(--font-display);
   font-style: italic;
-  letter-spacing: -0.02em;
+  letter-spacing: -0.01em;
   color: #fff;
   line-height: 1.1;
-  margin-bottom: 5px;
+  margin-bottom: 3px;
 }
 
 .artist-slug {
-  font-size: 0.85rem;
-  color: #888;
+  font-size: 0.75rem;
+  color: #666;
   font-weight: 600;
 }
 
@@ -625,12 +650,12 @@ const spotifyEmbedUrl = computed(() => {
 }
 
 .hero-text h2 {
-  font-size: 2.8rem;
+  font-size: 2.2rem;
   font-weight: 900;
   font-family: var(--font-display);
   font-style: italic;
   letter-spacing: -0.04em;
-  margin-bottom: 10px;
+  margin-bottom: 8px;
   line-height: 1.1;
 }
 
@@ -759,38 +784,97 @@ const spotifyEmbedUrl = computed(() => {
   color: #666;
 }
 
-.platform-badges {
+.track-playing {
+  background: rgba(255, 255, 255, 0.08) !important;
+}
+
+.track-playing .track-main .name {
+  color: #fff;
+}
+
+.playing-bars {
   display: flex;
-  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 2px;
+  height: 12px;
+}
+
+.playing-bars span {
+  width: 2px;
+  background: #fff;
+  animation: barBounce 0.8s ease infinite;
+  transform-origin: bottom;
+}
+
+.playing-bars span:nth-child(2) { animation-delay: 0.2s; }
+.playing-bars span:nth-child(3) { animation-delay: 0.4s; }
+
+@keyframes barBounce {
+  0%, 100% { transform: scaleY(0.4); }
+  50% { transform: scaleY(1); }
+}
+
+.socials-streaming {
+  margin-top: auto;
+  padding-top: 30px;
+  border-top: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.platforms-container {
+  display: flex;
+  flex-direction: column;
+  gap: 30px;
+}
+
+.platform-badges-grid {
+  display: flex;
   gap: 12px;
 }
 
-.p-badge {
+.minimal-platform-btn {
+  flex: 1;
   display: flex;
   align-items: center;
+  justify-content: center;
   gap: 10px;
-  padding: 10px 18px;
-  background: rgba(255,255,255,0.05);
-  border: 1px solid rgba(255,255,255,0.1);
-  border-radius: 10px;
+  padding: 12px;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 12px;
   color: #fff;
   font-size: 0.8rem;
   font-weight: 700;
   transition: all 0.3s ease;
 }
 
-.p-badge:hover {
-  background: rgba(255,255,255,1);
+.minimal-platform-btn:hover {
+  background: #fff;
   color: #000;
-  border-color: #fff;
+  transform: translateY(-2px);
 }
 
-.invert-svg {
-  filter: invert(1);
+.social-pills {
+  display: flex;
+  gap: 12px;
 }
 
-.p-badge:hover .invert-svg {
-  filter: invert(0);
+.social-pill {
+  width: 44px;
+  height: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 50%;
+  color: #fff;
+  transition: all 0.3s ease;
+}
+
+.social-pill:hover {
+  background: #fff;
+  color: #000;
+  transform: scale(1.1);
 }
 
 /* Transitions */
@@ -801,13 +885,28 @@ const spotifyEmbedUrl = computed(() => {
 @media (max-width: 1024px) {
   .album-grid { grid-template-columns: repeat(3, 1fr); }
   .modal-content-flex { grid-template-columns: 1fr; }
-  .album-hero-section { padding: 40px; border-bottom: 1px solid rgba(255,255,255,0.05); }
-  .modal-immersive-shell { height: 90vh; width: 95vw; }
+  .modal-immersive-shell { height: 90vh; }
+  .album-hero-section { padding: 40px; }
 }
 
 @media (max-width: 768px) {
-  .album-grid { grid-template-columns: repeat(2, 1fr); gap: 15px; }
-  .discography-header h2 { font-size: 2.2rem; }
+  .discography {
+    padding: 30px 0; /* Removed extra space */
+  }
+  
+  .discography-header {
+    margin-bottom: 30px; /* Reduced gap */
+  }
+
+  .album-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 15px;
+  }
+  
+  .album-name {
+    font-size: 0.85rem;
+  }
+
   .modal-dismiss { top: 15px; right: 15px; width: 40px; height: 40px; }
   .album-hero-section { padding: 30px; }
   .floating-art-wrapper { width: 180px; }

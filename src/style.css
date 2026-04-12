@@ -18,11 +18,14 @@
   box-sizing: border-box;
 }
 
-body {
+html, 
+body,
+.app {
   background-color: var(--bg-color);
   color: var(--text-primary);
   font-family: var(--font-main);
   overflow-x: hidden;
+  width: 100%;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }

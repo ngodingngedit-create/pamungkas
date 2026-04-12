@@ -33,7 +33,7 @@
   transform: translate(-50%, -50%) scale(1.5); /* Scaled even further to crop baked-in letterboxing */
   width: 100%;
   height: 100%;
-  min-width: 100vw;
+  width: 100%;
   min-height: 100vh;
   object-fit: cover;
   z-index: 0;

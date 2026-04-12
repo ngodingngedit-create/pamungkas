@@ -347,7 +347,7 @@ const formatPrice = (price) => {
   bottom: 30px;
   left: 50%;
   transform: translateX(-50%);
-  width: calc(100% - 40px);
+  width: calc(100% - 24px); /* Increased width to prevent clipping */
   max-width: 420px;
   background: #0f1115;
   backdrop-filter: blur(25px);
@@ -357,12 +357,14 @@ const formatPrice = (price) => {
   z-index: 2000;
   box-shadow: 0 15px 40px rgba(0,0,0,0.4);
   border: 1px solid rgba(255,255,255,0.15);
+  overflow: hidden; /* Prevent pill "offside" overflow */
 }
 
 .bottom-nav-container {
   display: flex;
-  justify-content: space-between;
+  justify-content: space-evenly; /* Better spacing for all tabs */
   align-items: center;
+  width: 100%;
 }
 
 .bottom-nav-tab {
@@ -387,7 +389,7 @@ const formatPrice = (price) => {
 
 .tab-label {
   display: none;
-  font-size: 0.85rem;
+  font-size: 0.78rem; /* Scaled down for mobile fit */
   font-weight: 700;
   letter-spacing: -0.01em;
 }
@@ -398,8 +400,8 @@ const formatPrice = (price) => {
 
 .tab-active .tab-pill {
   background: #e2e8f0;
-  color: #0f1115;
-  padding: 12px 24px;
+  color: #000;
+  padding: 12px 20px; /* Balanced padding */
   width: 100%;
 }
 
@@ -420,7 +422,7 @@ const formatPrice = (price) => {
   position: fixed;
   top: 0;
   bottom: 0;
-  width: 400px;
+  width: min(400px, 100%);
   background: rgba(10, 10, 10, 0.85); /* Premium Dark Glass */
   backdrop-filter: blur(40px);
   -webkit-backdrop-filter: blur(40px);
@@ -488,11 +490,11 @@ const formatPrice = (price) => {
 }
 
 .sidebar-list li {
-  margin-bottom: 30px;
+  margin-bottom: 20px;
 }
 
 .sidebar-list a {
-  font-size: 2.2rem;
+  font-size: 1.5rem;
   font-weight: 900;
   color: #fff;
   text-transform: uppercase;
@@ -649,13 +651,12 @@ const formatPrice = (price) => {
   width: 100%;
   background: #fff;
   color: #000;
-  padding: 18px;
-  border-radius: 15px;
-  font-size: 1.1rem;
-  font-weight: 900;
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
-  transition: all 0.3s ease;
+  padding: 14px;
+  border-radius: 12px;
+  font-size: 0.95rem;
+  font-weight: 950;
+  cursor: pointer;
+  transition: all 0.3s;
 }
 
 .pay-btn:hover {
@@ -664,16 +665,20 @@ const formatPrice = (price) => {
 }
 
 @media (max-width: 768px) {
-  .navbar {
-    padding: 15px 20px;
+  .navbar, .navbar--scrolled {
+    padding: 25px 20px;
     background: rgba(0,0,0,0.8); 
     backdrop-filter: blur(20px);
     -webkit-backdrop-filter: blur(20px);
   }
   
   .nav-btn-corner {
-    width: 44px;
-    height: 44px;
+    width: 38px;
+    height: 38px;
+    padding: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
     border-radius: 12px;
   }
   
@@ -693,7 +698,18 @@ const formatPrice = (price) => {
   
   .nav-logo {
     margin: 0;
-    font-size: 0.9rem;
+    font-size: 1.15rem;
+  }
+
+  .tab-pill {
+    padding: 8px 12px;
+    gap: 8px;
+  }
+
+  .tab-active .tab-pill {
+    padding: 10px 14px; /* Tighter padding for mobile */
+    background: #e2e8f0;
+    color: #000;
   }
   
   .mobile-bottom-nav {

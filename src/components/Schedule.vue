@@ -212,7 +212,6 @@ const handleCalendarDayClick = (day) => {
             </div>
           </div>
           
-          <!-- Positioned far right as per orange marker -->
           <button class="calendar-trigger-btn" @click="showCalendarModal = true">
             <svg viewBox="0 0 24 24" width="22" height="22" stroke="currentColor" stroke-width="2" fill="none">
               <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
@@ -457,8 +456,6 @@ const handleCalendarDayClick = (day) => {
   padding: 5px 0 15px;
   scrollbar-width: none;
   border-right: 1px solid rgba(255, 255, 255, 0.1);
-  margin-right: 20px;
-  padding-right: 20px;
 }
 
 .calendar-trigger-btn {
@@ -1216,10 +1213,12 @@ const handleCalendarDayClick = (day) => {
 }
 
 @media (max-width: 768px) {
-  .full-schedule-overlay { padding: 80px 20px; }
+  .full-schedule-overlay { padding: 60px 20px; }
   .close-overlay { position: static; transform: none; margin: 0 auto 20px; width: fit-content; }
-  .card-main { padding: 0 20px; }
-  .card-info { font-size: 0.8rem; gap: 10px; }
+  .overlay-header h2 { font-size: 1.8rem; }
+  .card-main { padding: 0 15px; }
+  .card-info { font-size: 0.85rem; gap: 10px; }
   .dt { font-size: 0.9rem; }
+  .sep { display: none; } /* Hide separator on mobile to save space */
 }
 </style>

@@ -237,7 +237,7 @@ const filteredMerch = (cat) => {
 }
 
 .container-full-width {
-  padding: 0 40px;
+  padding: 0 20px;
   margin-bottom: 20px;
 }
 
@@ -292,9 +292,8 @@ const filteredMerch = (cat) => {
   display: flex;
   gap: 20px;
   overflow-x: auto;
-  /* Orange line alignment: absolute edge with minimal padding */
-  padding-left: 40px;
-  padding-right: 40px; 
+  padding-left: 20px;
+  padding-right: 20px; 
   padding-top: 10px;
   padding-bottom: 30px;
   scroll-behavior: smooth;
@@ -631,7 +630,41 @@ const filteredMerch = (cat) => {
   }
   
   .merch-card.landscape { 
-    flex: 0 0 200px; /* Reduced size for more density */
+    flex: 0 0 180px; /* Further reduced size for better density */
+  }
+
+  .collection-title {
+    font-size: 1rem; /* Slightly smaller for mobile */
+  }
+
+  .merch-img {
+    object-fit: contain; /* Better for product photos on white */
+    padding: 10px;
+    background: #fff; /* Match common product photo backgrounds */
+  }
+
+  .merch-info {
+    padding: 12px;
+    gap: 8px;
+  }
+
+  .merch-scroll-wrapper {
+    display: flex;
+    gap: 20px;
+    padding: 0 20px 40px;
+    overflow-x: auto;
+    flex-wrap: nowrap;
+    -webkit-overflow-scrolling: touch;
+    scroll-behavior: smooth;
+  }
+
+  .merch-card.landscape {
+    flex: 0 0 180px; 
+    width: auto;
+  }
+
+  .horizontal-scroll-mask {
+    overflow: hidden;
   }
   
   /* Mobile Modal Redesign */

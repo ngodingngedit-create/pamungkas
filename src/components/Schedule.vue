@@ -206,7 +206,7 @@ const handleCalendarDayClick = (day) => {
             <div v-for="item in perfDates" :key="item.id" 
                  class="date-card" 
                  :class="[item.status, { 'active': selectedDateId === item.id, 'is-past': item.fullDate < today }]"
-                 @click="selectDate(item.id)">
+                 @click="selectedDateId = item.id">
               <span class="day-label">{{ item.day }}</span>
               <span class="date-number">{{ item.date }}</span>
             </div>
@@ -224,74 +224,112 @@ const handleCalendarDayClick = (day) => {
         <p class="calendar-instruction">{{ getActiveLocation() }}</p>
       </div>
 
-      <!-- Detail Event Modal (Simple Pop-up) -->
-      <Transition name="modal">
-        <div v-if="showDetailModal" class="event-detail-modal-overlay" @click.self="showDetailModal = false">
-          <div class="event-detail-modal-content">
-            <button class="modal-close-btn" @click="showDetailModal = false">&times;</button>
-            
-            <div class="detail-main-grid">
-              <!-- Left: Big Poster -->
-              <div class="detail-poster-wrapper">
-                <template v-if="nearestEvent.type === 'video'">
-                  <video autoplay muted loop playsinline class="detail-media">
-                    <source :src="nearestEvent.image" type="video/mp4">
-                  </video>
-                </template>
-                <template v-else>
-                  <img :src="nearestEvent.image" alt="Event Poster" class="detail-media">
-                </template>
+      <!-- Restored Event Detail Section (Inline) -->
+      <div class="home-event-detail">
+        <div class="event-header-row">
+          <div class="event-title-meta">
+            <span class="category-hint">MUSIK</span>
+            <h2 class="event-main-title">{{ getSelectedEvent.location.split(',')[0] }} SHOW</h2>
+          </div>
+          
+          <div class="event-countdown-side">
+            <span class="countdown-title">EVENT DIMULAI DALAM</span>
+            <div class="countdown-boxes-grid">
+              <div class="timer-unit-box">
+                <span class="num">{{ countdown.days }}</span>
+                <span class="lab">Hari</span>
               </div>
-
-              <!-- Right: Info -->
-              <div class="detail-info-column">
-                <div class="event-title-meta">
-                  <span class="category-label">MUSIK</span>
-                  <h2 class="detail-title">{{ getSelectedEvent.location.split(',')[0] }} SHOW</h2>
-                </div>
-
-                <div class="event-info-card">
-                  <div class="info-row">
-                    <svg viewBox="0 0 24 24" width="18" height="18" stroke="currentColor" stroke-width="2" fill="none">
-                      <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
-                      <line x1="16" y1="2" x2="16" y2="6"></line>
-                      <line x1="8" y1="2" x2="8" y2="6"></line>
-                      <line x1="3" y1="10" x2="21" y2="10"></line>
-                    </svg>
-                    <span>{{ getSelectedEvent.date }} April 2026</span>
-                  </div>
-                  <div class="info-row">
-                    <svg viewBox="0 0 24 24" width="18" height="18" stroke="currentColor" stroke-width="2" fill="none">
-                      <circle cx="12" cy="12" r="10"></circle>
-                      <polyline points="12 6 12 12 16 14"></polyline>
-                    </svg>
-                    <span>{{ getSelectedEvent.time }}</span>
-                  </div>
-                  <div class="info-row">
-                    <svg viewBox="0 0 24 24" width="18" height="18" stroke="currentColor" stroke-width="2" fill="none">
-                      <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
-                      <circle cx="12" cy="10" r="3"></circle>
-                    </svg>
-                    <span>{{ getSelectedEvent.location }}</span>
-                  </div>
-                </div>
-
-                <div class="countdown-mini">
-                  <span class="countdown-label">STARTING IN</span>
-                  <div class="countdown-mini-grid">
-                    <div class="timer-mini-box"><span>{{ countdown.days }}</span>d</div>
-                    <div class="timer-mini-box"><span>{{ countdown.hours }}</span>h</div>
-                    <div class="timer-mini-box"><span>{{ countdown.minutes }}</span>m</div>
-                    <div class="timer-mini-box"><span>{{ countdown.seconds }}</span>s</div>
-                  </div>
-                </div>
-
-                <button class="buy-ticket-btn">Beli Tiket</button>
+              <div class="timer-unit-box">
+                <span class="num">{{ countdown.hours }}</span>
+                <span class="lab">Jam</span>
+              </div>
+              <div class="timer-unit-box">
+                <span class="num">{{ countdown.minutes }}</span>
+                <span class="lab">Menit</span>
+              </div>
+              <div class="timer-unit-box">
+                <span class="num">{{ countdown.seconds }}</span>
+                <span class="lab">Detik</span>
               </div>
             </div>
           </div>
         </div>
-      </Transition>
+
+        <div class="event-body-grid">
+          <!-- Left: Big Poster Area -->
+          <div class="event-poster-column">
+            <div class="poster-frame">
+              <img :src="schedules[2].image" alt="Event Lineup" class="poster-image">
+            </div>
+            
+            <!-- Added Instagram Info and Share Button below poster -->
+            <div class="poster-footer-row">
+              <div class="instagram-handle">
+                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5">
+                  <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+                  <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+                  <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+                </svg>
+                <span>@pamungkas</span>
+              </div>
+              
+              <button class="btn-share-event">
+                <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.5">
+                  <path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"></path>
+                  <polyline points="16 6 12 2 8 6"></polyline>
+                  <line x1="12" y1="2" x2="12" y2="15"></line>
+                </svg>
+              </button>
+            </div>
+          </div>
+
+          <!-- Right: Details Area -->
+          <div class="event-info-column">
+            <div class="details-card-white">
+              <div class="info-item">
+                <div class="icon-wrap dark">
+                  <svg viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" stroke-width="2.5" fill="none">
+                    <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+                    <line x1="16" y1="2" x2="16" y2="6"></line>
+                    <line x1="8" y1="2" x2="8" y2="6"></line>
+                    <line x1="3" y1="10" x2="21" y2="10"></line>
+                  </svg>
+                </div>
+                <span class="info-text-dark">{{ getSelectedEvent.date }} April 2026</span>
+              </div>
+
+              <div class="info-item">
+                <div class="icon-wrap dark">
+                  <svg viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" stroke-width="2.5" fill="none">
+                    <circle cx="12" cy="12" r="10"></circle>
+                    <polyline points="12 6 12 12 16 14"></polyline>
+                  </svg>
+                </div>
+                <span class="info-text-dark">{{ getSelectedEvent.time }}</span>
+              </div>
+
+              <div class="info-item">
+                <div class="icon-wrap dark">
+                  <svg viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" stroke-width="2.5" fill="none">
+                    <circle cx="12" cy="10" r="3"></circle>
+                    <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+                  </svg>
+                </div>
+                <span class="info-text-dark">{{ getSelectedEvent.location }}</span>
+              </div>
+
+              <div class="org-box">
+                <span class="label">Diselenggarakan Oleh</span>
+                <span class="organizer-text-dark">{{ getSelectedEvent.organizer }}</span>
+              </div>
+            </div>
+
+            <div class="action-footer">
+              <button class="btn-buy-ticket-pill">Beli Tiket</button>
+            </div>
+          </div>
+        </div>
+      </div>
 
       <div class="btn-center">
         <button class="see-all-btn" @click="showFullSchedule = true">Lihat Semua Schedule</button>
@@ -308,7 +346,7 @@ const handleCalendarDayClick = (day) => {
           </svg>
           BACK
         </button>
-        <h2>Pamungkas Gigs Schedule</h2>
+        <h2>Pamungkas Schedule</h2>
       </div>
 
       <div class="full-schedule-content">
@@ -700,150 +738,241 @@ const handleCalendarDayClick = (day) => {
   margin-bottom: 15px;
 }
 
-/* Event Detail Modal (Refactored to Pop-up) */
-.event-detail-modal-overlay {
-  position: fixed;
-  inset: 0;
-  background: rgba(0, 0, 0, 0.85);
-  backdrop-filter: blur(20px);
-  z-index: 9999;
+.home-event-detail {
+  margin-top: 40px;
+  background: transparent;
+  border: none;
+  border-radius: 0;
+  padding: 0;
+  backdrop-filter: none;
+}
+
+.event-header-row {
   display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 20px;
+  justify-content: space-between;
+  align-items: flex-end;
+  margin-bottom: 25px;
+  padding-bottom: 20px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
 }
 
-.event-detail-modal-content {
-  background: #1a1a1a;
-  width: 95vw;
-  max-width: 800px;
-  border-radius: 20px;
-  position: relative;
-  border: 1px solid rgba(255, 255, 255, 0.1);
-  overflow: hidden;
-  box-shadow: 0 40px 80px rgba(0,0,0,0.8);
-}
-
-.modal-close-btn {
-  position: absolute;
-  top: 20px;
-  right: 20px;
-  background: rgba(255,255,255,0.05);
-  border: 1px solid rgba(255,255,255,0.1);
-  width: 36px;
-  height: 36px;
-  border-radius: 50%;
-  color: #fff;
-  font-size: 1.5rem;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  z-index: 10;
-}
-
-.detail-main-grid {
-  display: grid;
-  grid-template-columns: 350px 1fr;
-  height: 100%;
-}
-
-.detail-poster-wrapper {
-  background: #000;
-  height: 100%;
-}
-
-.detail-media {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-}
-
-.detail-info-column {
-  padding: 40px;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  gap: 25px;
-}
-
-.category-label {
-  font-size: 0.7rem;
+.category-hint {
+  font-size: 0.75rem;
   font-weight: 800;
   color: #666;
-  letter-spacing: 0.1em;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  display: block;
 }
 
-.detail-title {
+.event-main-title {
   font-family: var(--font-display);
-  font-size: 2.2rem;
-  line-height: 1;
+  font-size: 3.2rem;
+  font-weight: 900;
   text-transform: uppercase;
-  letter-spacing: -0.01em;
+  letter-spacing: -0.04em;
+  line-height: 0.9;
+  color: #fff;
   margin-top: 5px;
 }
 
-.event-info-card {
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
+.event-countdown-side {
+  text-align: right;
 }
 
-.info-row {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  color: #aaa;
-  font-size: 0.9rem;
-  font-weight: 600;
-}
-
-.countdown-mini {
-  background: rgba(255, 255, 255, 0.03);
-  padding: 15px;
-  border-radius: 12px;
-  border: 1px solid rgba(255, 255, 255, 0.05);
-}
-
-.countdown-label {
+.countdown-title {
   font-size: 0.65rem;
-  font-weight: 800;
-  color: #666;
+  font-weight: 900;
+  color: #555;
   letter-spacing: 0.1em;
   display: block;
   margin-bottom: 8px;
 }
 
-.countdown-mini-grid {
+.countdown-boxes-grid {
   display: flex;
-  gap: 12px;
+  gap: 8px;
 }
 
-.timer-mini-box {
-  font-size: 0.75rem;
-  color: #666;
-  font-weight: 800;
+.timer-unit-box {
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 6px;
+  width: 54px;
+  height: 54px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
 }
 
-.timer-mini-box span {
-  font-size: 1.1rem;
+.timer-unit-box .num {
+  font-size: 1.3rem;
+  font-weight: 950;
   color: #fff;
-  margin-right: 2px;
+  line-height: 1;
 }
 
-.buy-ticket-btn {
+.timer-unit-box .lab {
+  font-size: 0.5rem;
+  font-weight: 700;
+  color: #444;
+  text-transform: uppercase;
+}
+
+.event-body-grid {
+  display: grid;
+  grid-template-columns: 2.8fr 1.2fr;
+  gap: 25px;
+  align-items: stretch;
+}
+
+.poster-frame {
+  width: 100%;
+  aspect-ratio: 21 / 9;
+  border-radius: 24px;
+  overflow: hidden;
+  background: #111;
+}
+
+.poster-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.poster-footer-row {
+  margin-top: 15px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0 5px;
+}
+
+.instagram-handle {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: #fff;
+  font-weight: 800;
+  font-size: 0.9rem;
+  opacity: 0.8;
+}
+
+.btn-share-event {
+  background: transparent;
+  border: none;
+  color: #fff;
+  opacity: 0.6;
+  cursor: pointer;
+  transition: opacity 0.3s;
+  padding: 5px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.btn-share-event:hover {
+  opacity: 1;
+}
+
+.event-info-column {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.details-card-white {
   background: #fff;
-  color: #000;
-  padding: 14px;
-  border-radius: 10px;
-  font-weight: 900;
-  font-size: 0.95rem;
-  transition: all 0.3s;
+  border-radius: 24px;
+  padding: 30px;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
 }
 
-.buy-ticket-btn:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 10px 20px rgba(255,255,255,0.1);
+.info-item {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  margin-bottom: 20px;
 }
+
+.icon-wrap.dark {
+  width: 24px;
+  height: 24px;
+  color: #0044cc; /* Blue icons like in image 2 */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.info-text-dark {
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: #000;
+}
+
+.org-box {
+  margin-top: 20px;
+  padding-top: 20px;
+  border-top: 1px solid rgba(0, 0, 0, 0.05);
+}
+
+.org-box .label {
+  font-size: 0.65rem;
+  color: #888;
+  font-weight: 700;
+  text-transform: uppercase;
+  margin-bottom: 8px;
+  display: block;
+}
+
+.organizer-text-dark {
+  font-weight: 800;
+  color: #000;
+  font-size: 1.1rem;
+}
+
+.action-footer {
+  margin-top: 15px;
+}
+
+.btn-buy-ticket-pill {
+  width: 100%;
+  background: #000;
+  color: #fff;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 50px;
+  padding: 18px;
+  font-size: 1.1rem;
+  font-weight: 900;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  text-transform: capitalize;
+  letter-spacing: 0.02em;
+}
+
+.btn-buy-ticket-pill:hover {
+  background: #222;
+  transform: translateY(-2px);
+}
+
+@media (max-width: 1100px) {
+  .event-body-grid { 
+    grid-template-columns: 1fr;
+    gap: 30px;
+  }
+  .poster-frame { aspect-ratio: 16 / 9; }
+}
+
+@media (max-width: 768px) {
+  .event-main-title { font-size: 2.22rem; }
+  .event-header-row { flex-direction: column; align-items: flex-start; gap: 20px; }
+  .event-countdown-side { text-align: left; }
+}
+
 
 /* Modal Transitions */
 .modal-enter-active, .modal-leave-active { transition: opacity 0.4s ease, transform 0.4s cubic-bezier(0.16, 1, 0.3, 1); }
@@ -853,128 +982,9 @@ const handleCalendarDayClick = (day) => {
   .schedule {
     padding: 20px 0; /* Removed extra space */
   }
-
-  .detail-main-grid {
-    grid-template-columns: 1fr;
-  }
-
-  .detail-poster-wrapper {
-    height: 300px;
-  }
-
-  .detail-info-column {
-    padding: 30px 20px;
-  }
-
-  .detail-title {
-    font-size: 1.8rem;
-  }
-
-  .calendar-wrapper {
-    margin-bottom: 10px; /* Reduced gap */
-  }
 }
 
-.timer-box .val {
-  font-size: 1.4rem;
-  font-weight: 950;
-  line-height: 1;
-}
 
-.timer-box .unit {
-  font-size: 0.6rem;
-  font-weight: 700;
-  color: #666;
-  text-transform: capitalize;
-}
-
-/* Main Content Grid */
-.detail-main-grid {
-  display: grid;
-  grid-template-columns: 1.8fr 1fr;
-  gap: 40px;
-  align-items: start;
-}
-
-.detail-poster-wrapper {
-  position: relative;
-  background: #111;
-  border-radius: 20px;
-  overflow: hidden;
-  box-shadow: 0 40px 100px rgba(0,0,0,0.8);
-}
-
-.detail-media {
-  width: 100%;
-  aspect-ratio: 16/7;
-  object-fit: cover;
-  display: block;
-}
-
-.event-info-card {
-  background: rgba(25, 27, 31, 0.4);
-  border: 1px solid rgba(255,255,255,0.05);
-  border-radius: 20px;
-  padding: 30px;
-}
-
-.info-row {
-  display: flex;
-  align-items: center;
-  gap: 15px;
-  margin-bottom: 25px;
-}
-
-.icon-box {
-  width: 32px;
-  height: 32px;
-  color: #fff;
-}
-
-.info-val {
-  font-weight: 700;
-  font-size: 1.1rem;
-}
-
-.organizer-section {
-  margin-top: 40px;
-  padding-top: 30px;
-  border-top: 1px solid rgba(255,255,255,0.05);
-}
-
-.org-label {
-  font-size: 0.75rem;
-  font-weight: 700;
-  color: #666;
-  margin-bottom: 10px;
-}
-
-.org-brand {
-  font-family: var(--font-display);
-  font-weight: 900;
-  font-size: 1.2rem;
-  letter-spacing: 0.05em;
-  opacity: 0.8;
-}
-
-.buy-ticket-btn {
-  width: 100%;
-  margin-top: 20px;
-  background: #fff;
-  color: #000;
-  border: none;
-  padding: 20px;
-  border-radius: 12px;
-  font-size: 1.3rem;
-  font-weight: 950;
-  cursor: pointer;
-  transition: all 0.3s ease;
-}
-
-.buy-ticket-btn:hover {
-  background: #ff7722;
-  transform: translateY(-5px);
-}
 
 /* Full Schedule Overlay (List View Restored) */
 .full-schedule-overlay {
